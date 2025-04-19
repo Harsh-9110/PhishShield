@@ -1,0 +1,104 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4">
+            <i class="fas fa-shield-alt text-primary me-3"></i>PhishGuard
+        </h1>
+        <p class="lead mb-4">Detect phishing websites with advanced machine learning.</p>
+        
+        <div class="card shadow-lg border-0 rounded-lg">
+            <div class="card-body p-5">
+                <form action="{{ url_for('analyze') }}" method="post" id="analyze-form">
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-link"></i></span>
+                        <input type="text" class="form-control form-control-lg" name="url" id="url" 
+                               placeholder="Enter a website URL to check (e.g., example.com)" required>
+                        <button class="btn btn-primary" type="submit" id="check-button">
+                            <i class="fas fa-search me-2"></i>Check Website
+                        </button>
+                    </div>
+                </form>
+                
+                {% if not models_trained %}
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Note:</strong> Machine learning models are not currently trained. Results may be limited.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-robot fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Multiple ML Models</h5>
+                <p class="card-text">Uses Decision Tree, Random Forest, and XGBoost models to ensure accurate results.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-file-alt fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Content Analysis</h5>
+                <p class="card-text">Analyzes website content using Natural Language Processing to detect suspicious text.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-chart-line fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Detailed Reports</h5>
+                <p class="card-text">Provides comprehensive reports with confidence scores and explanations.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-10 mx-auto">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-transparent">
+                <h4 class="mb-0">How it Works</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <h5><i class="fas fa-link text-primary me-2"></i>URL Analysis</h5>
+                            <p>We extract various features from the URL structure, such as domain length, number of special characters, and presence of suspicious keywords.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-code text-primary me-2"></i>HTML Structure Analysis</h5>
+                            <p>We analyze the HTML structure to detect suspicious elements like hidden redirects, deceptive forms, or malicious scripts.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <h5><i class="fas fa-file-alt text-primary me-2"></i>Content Analysis</h5>
+                            <p>We use NLP to analyze the text content of the website, looking for patterns common in phishing sites, such as urgent requests for personal information.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-vote-yea text-primary me-2"></i>Ensemble Decision</h5>
+                            <p>Multiple machine learning models vote on whether a site is phishing or legitimate, providing a consensus-based decision with high accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

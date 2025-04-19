@@ -1,0 +1,155 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">About</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5">
+                    <h1 class="display-5 mb-4">About PhishGuard</h1>
+                    <p class="lead">PhishGuard is an advanced phishing website detection tool that uses machine learning and natural language processing to identify potential phishing threats.</p>
+                    
+                    <hr class="my-5">
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h2 class="h4 mb-3"><i class="fas fa-shield-alt text-primary me-2"></i>What is Phishing?</h2>
+                            <p>Phishing is a type of cyber attack where attackers disguise themselves as trustworthy entities to trick users into revealing sensitive information such as usernames, passwords, credit card details, or other personal data.</p>
+                            
+                            <p>These attacks typically come through:</p>
+                            <ul>
+                                <li>Fake websites that mimic legitimate ones</li>
+                                <li>Fraudulent emails with malicious links</li>
+                                <li>Messages claiming to be from trusted sources</li>
+                                <li>Social media scams</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h2 class="h4 mb-3"><i class="fas fa-chart-bar text-primary me-2"></i>Statistics</h2>
+                            <p>Phishing remains one of the most common cyber threats today:</p>
+                            <ul>
+                                <li>Over 90% of cyber attacks start with a phishing attempt</li>
+                                <li>Around 30% of phishing messages get opened by users</li>
+                                <li>According to the FBI, phishing causes billions in damages annually</li>
+                                <li>The average cost of a data breach caused by phishing is over $4.5 million</li>
+                                <li>Phishing attempts increased by 220% during the COVID-19 pandemic</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-5">
+                    
+                    <h2 class="h4 mb-4"><i class="fas fa-cogs text-primary me-2"></i>How PhishGuard Works</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-4 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-link text-primary me-2"></i>URL Analysis</h5>
+                                    <p class="card-text">We extract features from URLs such as:</p>
+                                    <ul>
+                                        <li>Domain age and registration details</li>
+                                        <li>URL length and structure</li>
+                                        <li>Presence of suspicious characters</li>
+                                        <li>Use of URL shortening services</li>
+                                        <li>Presence of IP addresses instead of domains</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-4 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-code text-primary me-2"></i>HTML & JavaScript Analysis</h5>
+                                    <p class="card-text">We analyze website structure to detect:</p>
+                                    <ul>
+                                        <li>Hidden redirects and iframes</li>
+                                        <li>Obfuscated JavaScript code</li>
+                                        <li>Form submissions to suspicious domains</li>
+                                        <li>Pop-up behavior and window manipulation</li>
+                                        <li>Status bar manipulation techniques</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-4 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-file-alt text-primary me-2"></i>Content Analysis</h5>
+                                    <p class="card-text">Using NLP, we analyze content for:</p>
+                                    <ul>
+                                        <li>Suspicious keywords and phrases</li>
+                                        <li>Brand impersonation attempts</li>
+                                        <li>Urgent or threatening language</li>
+                                        <li>Poor grammar and spelling (common in phishing)</li>
+                                        <li>Inconsistencies in messaging</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-4 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-brain text-primary me-2"></i>Machine Learning Models</h5>
+                                    <p class="card-text">Our system employs multiple ML models:</p>
+                                    <ul>
+                                        <li>Decision Tree for interpretable results</li>
+                                        <li>Random Forest for robust ensemble predictions</li>
+                                        <li>XGBoost for high-performance gradient boosting</li>
+                                        <li>Ensemble voting for increased accuracy</li>
+                                        <li>Continuous model retraining with new data</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-5">
+                    
+                    <h2 class="h4 mb-4"><i class="fas fa-lock text-primary me-2"></i>Protecting Yourself from Phishing</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-check-circle text-success me-2"></i>Best Practices</h5>
+                            <ul>
+                                <li>Be suspicious of unsolicited emails and messages</li>
+                                <li>Check email sender addresses carefully</li>
+                                <li>Hover over links before clicking to see the destination URL</li>
+                                <li>Look for HTTPS connections and security indicators</li>
+                                <li>Keep software and browsers up to date</li>
+                                <li>Use different strong passwords for different sites</li>
+                                <li>Enable two-factor authentication whenever possible</li>
+                                <li>Use a password manager</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-exclamation-triangle text-warning me-2"></i>Warning Signs</h5>
+                            <ul>
+                                <li>Urgent calls to action (Act now, Limited time, etc.)</li>
+                                <li>Requests for personal or financial information</li>
+                                <li>Poor spelling and grammar</li>
+                                <li>Offers that seem too good to be true</li>
+                                <li>Mismatched or suspicious URLs</li>
+                                <li>Generic greetings instead of your name</li>
+                                <li>Unexpected attachments</li>
+                                <li>Messages creating a sense of urgency or fear</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

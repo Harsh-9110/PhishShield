@@ -1,0 +1,326 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Analysis Results</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">URL Analyzed</h5>
+                    <div class="d-flex align-items-center">
+                        <div class="bg-light rounded p-2 me-3">
+                            <i class="fas fa-link text-secondary"></i>
+                        </div>
+                        <div class="url-container">
+                            <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="text-truncate d-block">
+                                {{ url }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Analysis Result</h5>
+                    {% if is_phishing %}
+                    <span class="badge bg-danger px-3 py-2"><i class="fas fa-exclamation-triangle me-1"></i> Potential Phishing Website</span>
+                    {% else %}
+                    <span class="badge bg-success px-3 py-2"><i class="fas fa-check-circle me-1"></i> Likely Legitimate Website</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% if is_phishing %}
+                        <div class="col-12 mb-4">
+                            <div class="alert alert-danger">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Warning!</h5>
+                                <p>Our analysis indicates this website may be a phishing attempt. We recommend not sharing any personal information or credentials with this site.</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="col-12 mb-4">
+                            <div class="alert alert-success">
+                                <h5><i class="fas fa-check-circle me-2"></i>Looks Good!</h5>
+                                <p>Our analysis suggests this website is likely legitimate. However, always remain cautious when sharing personal information online.</p>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="col-md-8">
+                            <h5 class="mb-3">Model Results</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Model</th>
+                                            <th>Prediction</th>
+                                            <th>Confidence</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><i class="fas fa-project-diagram me-2"></i>Decision Tree</td>
+                                            <td>
+                                                {% if results.decision_tree.is_phishing %}
+                                                <span class="badge bg-danger">Phishing</span>
+                                                {% else %}
+                                                <span class="badge bg-success">Legitimate</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar {% if results.decision_tree.is_phishing %}bg-danger{% else %}bg-success{% endif %}" 
+                                                         role="progressbar" 
+                                                         style="width: {{ results.decision_tree.confidence * 100 }}%;" 
+                                                         aria-valuenow="{{ results.decision_tree.confidence * 100 }}" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="100">
+                                                        {{ (results.decision_tree.confidence * 100)|round(2) }}%
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-tree me-2"></i>Random Forest</td>
+                                            <td>
+                                                {% if results.random_forest.is_phishing %}
+                                                <span class="badge bg-danger">Phishing</span>
+                                                {% else %}
+                                                <span class="badge bg-success">Legitimate</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar {% if results.random_forest.is_phishing %}bg-danger{% else %}bg-success{% endif %}" 
+                                                         role="progressbar" 
+                                                         style="width: {{ results.random_forest.confidence * 100 }}%;" 
+                                                         aria-valuenow="{{ results.random_forest.confidence * 100 }}" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="100">
+                                                        {{ (results.random_forest.confidence * 100)|round(2) }}%
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><i class="fas fa-bolt me-2"></i>XGBoost</td>
+                                            <td>
+                                                {% if results.xgboost.is_phishing %}
+                                                <span class="badge bg-danger">Phishing</span>
+                                                {% else %}
+                                                <span class="badge bg-success">Legitimate</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="progress" style="height: 20px;">
+                                                    <div class="progress-bar {% if results.xgboost.is_phishing %}bg-danger{% else %}bg-success{% endif %}" 
+                                                         role="progressbar" 
+                                                         style="width: {{ results.xgboost.confidence * 100 }}%;" 
+                                                         aria-valuenow="{{ results.xgboost.confidence * 100 }}" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="100">
+                                                        {{ (results.xgboost.confidence * 100)|round(2) }}%
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h5 class="mb-3">Overall Confidence</h5>
+                            <div class="overall-score text-center mb-4">
+                                <div class="score-chart-container mb-3">
+                                    <canvas id="confidenceChart" width="200" height="200"></canvas>
+                                </div>
+                                {% set avg_confidence = ((results.decision_tree.confidence + results.random_forest.confidence + results.xgboost.confidence) / 3) %}
+                                <div class="score-label">
+                                    {% if is_phishing %}
+                                    <span class="fs-4 fw-bold text-danger">{{ (avg_confidence * 100)|round(2) }}%</span>
+                                    <p class="text-danger">Phishing Confidence</p>
+                                    {% else %}
+                                    <span class="fs-4 fw-bold text-success">{{ (avg_confidence * 100)|round(2) }}%</span>
+                                    <p class="text-success">Legitimacy Confidence</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-transparent">
+                    <h5 class="mb-0">Key Detection Factors</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text mb-3">These factors contributed most to our analysis:</p>
+                    <ul class="list-group list-group-flush">
+                        {% for feature, value in top_features %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="feature-name">{{ feature|replace('_', ' ')|title }}</span>
+                            <span class="badge {% if value > 0 %}bg-warning{% else %}bg-info{% endif %} rounded-pill">
+                                {{ value|abs|round(4) }}
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-transparent">
+                    <h5 class="mb-0">Feature Importance</h5>
+                </div>
+                <div class="card-body text-center">
+                    {% if feature_importance_plot %}
+                    <img src="{{ feature_importance_plot }}" class="img-fluid" alt="Feature Importance">
+                    {% else %}
+                    <div class="alert alert-info">
+                        Feature importance visualization not available.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-transparent">
+                    <h5 class="mb-0">What To Do Next</h5>
+                </div>
+                <div class="card-body">
+                    {% if is_phishing %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold"><i class="fas fa-times-circle text-danger me-2"></i>Don't:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-circle text-danger me-2" style="font-size: 8px;"></i>Don't enter personal information or credentials</li>
+                                <li class="mb-2"><i class="fas fa-circle text-danger me-2" style="font-size: 8px;"></i>Don't download files from this website</li>
+                                <li class="mb-2"><i class="fas fa-circle text-danger me-2" style="font-size: 8px;"></i>Don't click on additional links within the site</li>
+                                <li class="mb-2"><i class="fas fa-circle text-danger me-2" style="font-size: 8px;"></i>Don't ignore warnings from your browser</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Do:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-circle text-success me-2" style="font-size: 8px;"></i>Close the website immediately</li>
+                                <li class="mb-2"><i class="fas fa-circle text-success me-2" style="font-size: 8px;"></i>Report the website to anti-phishing organizations</li>
+                                <li class="mb-2"><i class="fas fa-circle text-success me-2" style="font-size: 8px;"></i>If you entered information, change your passwords</li>
+                                <li class="mb-2"><i class="fas fa-circle text-success me-2" style="font-size: 8px;"></i>Run a security scan on your device</li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold"><i class="fas fa-info-circle text-info me-2"></i>Remember:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-circle text-info me-2" style="font-size: 8px;"></i>Our analysis suggests this site is legitimate</li>
+                                <li class="mb-2"><i class="fas fa-circle text-info me-2" style="font-size: 8px;"></i>No detection system is 100% accurate</li>
+                                <li class="mb-2"><i class="fas fa-circle text-info me-2" style="font-size: 8px;"></i>Always practice safe browsing habits</li>
+                                <li class="mb-2"><i class="fas fa-circle text-info me-2" style="font-size: 8px;"></i>Look for HTTPS connections and security indicators</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold"><i class="fas fa-shield-alt text-primary me-2"></i>Best Practices:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-circle text-primary me-2" style="font-size: 8px;"></i>Keep your software and browsers updated</li>
+                                <li class="mb-2"><i class="fas fa-circle text-primary me-2" style="font-size: 8px;"></i>Use different passwords for different sites</li>
+                                <li class="mb-2"><i class="fas fa-circle text-primary me-2" style="font-size: 8px;"></i>Enable two-factor authentication when available</li>
+                                <li class="mb-2"><i class="fas fa-circle text-primary me-2" style="font-size: 8px;"></i>Be cautious with personal information online</li>
+                            </ul>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg px-4 me-2">
+                <i class="fas fa-search me-2"></i>Check Another Website
+            </a>
+            
+            {% if is_phishing %}
+            <a href="https://www.antiphishing.org/report-phishing/" target="_blank" class="btn btn-outline-danger btn-lg px-4">
+                <i class="fas fa-flag me-2"></i>Report This Website
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get the canvas element
+    const ctx = document.getElementById('confidenceChart').getContext('2d');
+    
+    // Calculate average confidence
+    {% set avg_confidence = ((results.decision_tree.confidence + results.random_forest.confidence + results.xgboost.confidence) / 3) %}
+    const confidence = {{ avg_confidence }};
+    
+    // Determine colors based on result
+    {% if is_phishing %}
+    const mainColor = '#dc3545'; // Danger/red for phishing
+    const complementColor = '#f8d7da'; // Light red
+    {% else %}
+    const mainColor = '#198754'; // Success/green for legitimate
+    const complementColor = '#d1e7dd'; // Light green
+    {% endif %}
+    
+    // Create the chart
+    const confidenceChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [confidence * 100, (1 - confidence) * 100],
+                backgroundColor: [mainColor, complementColor],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: '75%',
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: false
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
