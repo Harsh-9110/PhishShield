@@ -33,7 +33,12 @@ app.secret_key = os.environ.get("SESSION_SECRET", "phishing_detector_secret")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 # Configure the database
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///phishing.db")
+database_url = os.environ.get("DATABASE_URL")
+if database_url and database_url.startswith("postgres://"):
+    # Heroku-style URI needs to be updated for SQLAlchemy 1.4+
+    database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url or "sqlite:///phishing.db"
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
@@ -176,6 +181,13 @@ def results():
 @app.route('/about')
 def about():
     return render_template('about.html')
+
+
+@app.route('/history')
+def history():
+    # Get the most recent 10 check results from the database
+    check_results = models.CheckResult.query.order_by(models.CheckResult.timestamp.desc()).limit(10).all()
+    return render_template('history.html', check_results=check_results)
 
 
 def create_feature_importance_plot(feature_dict):
