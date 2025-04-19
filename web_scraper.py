@@ -23,8 +23,8 @@ def get_website_text_content(url, timeout=10):
         str: Extracted text content or None if failed
     """
     try:
-        # Fetch the content using trafilatura
-        downloaded = trafilatura.fetch_url(url, timeout=timeout)
+        # Fetch the content using trafilatura (without timeout as it's not supported in all versions)
+        downloaded = trafilatura.fetch_url(url)
         
         if downloaded:
             # Extract main text content

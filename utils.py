@@ -90,13 +90,29 @@ def load_dataset():
         # Generate a small synthetic dataset 
         # This is a fallback to prevent the app from crashing
         num_samples = 1000
-        num_features = 20
+        num_features = 29  # Match the number of features in feature_extraction.py
         
         # Generate random features
         X = np.random.randn(num_samples, num_features)
         
         # Generate random labels with bias towards phishing
         y = np.random.choice([0, 1], size=num_samples, p=[0.6, 0.4])
+        
+        # Create feature names to match feature_extraction.py
+        feature_names = [
+            'url_length', 'hostname_length', 'dots_count', 'subdomain_count', 
+            'path_length', 'query_params_count', 'numeric_chars_in_domain', 
+            'special_chars', 'has_ip', 'domain_age', 'suspicious_tld', 
+            'suspicious_keywords_count', 'has_https', 'domain_length',
+            'has_login_form', 'has_password_field', 'has_suspicious_html',
+            'external_resources_count', 'form_count', 'iframe_count', 
+            'favicon_same_domain', 'has_meta_redirect', 'has_statusbar_customization',
+            'has_popup_window', 'suspicious_content_words', 'content_length', 
+            'unique_word_ratio', 'has_login_words', 'has_password_words'
+        ]
+        
+        # Convert to DataFrame to include feature names
+        X = pd.DataFrame(X, columns=feature_names)
         
         return X, y
 
