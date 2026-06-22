@@ -1,6 +1,11 @@
 {% extends 'layout.html' %}
 
 {% block content %}
+{% if not history_is_persistent %}
+<div class="alert alert-info mt-3">
+    History is temporary on this deployment. Set <code>DATABASE_URL</code> to PostgreSQL to keep it across deployments and cold starts.
+</div>
+{% endif %}
 <div class="container mt-4">
     <div class="row">
         <div class="col-12">

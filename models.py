@@ -1,5 +1,5 @@
 from app import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class CheckResult(db.Model):
     """Model to store URL check results"""
@@ -11,7 +11,7 @@ class CheckResult(db.Model):
     dt_confidence = db.Column(db.Float)  # Decision Tree confidence score
     rf_confidence = db.Column(db.Float)  # Random Forest confidence score
     xgb_confidence = db.Column(db.Float)  # XGBoost confidence score
-    timestamp = db.Column(db.DateTime, default=datetime.utcnow)
+    timestamp = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     def __repr__(self):
         return f'<CheckResult {self.url}>'

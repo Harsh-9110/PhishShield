@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.vercel/
+.venv/
+venv/
+.testdeps/
+__pycache__/
+*.py[cod]
+*.db
+instance/
+phishing_app.py
+.pytest_cache/
+.coverage

@@ -75,7 +75,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td><i class="fas fa-project-diagram me-2"></i>Decision Tree</td>
+                                            <td><i class="fas fa-link me-2"></i>URL Signals</td>
                                             <td>
                                                 {% if results.decision_tree.is_phishing %}
                                                 <span class="badge bg-danger">Phishing</span>
@@ -97,7 +97,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td><i class="fas fa-tree me-2"></i>Random Forest</td>
+                                            <td><i class="fas fa-globe me-2"></i>Domain Signals</td>
                                             <td>
                                                 {% if results.random_forest.is_phishing %}
                                                 <span class="badge bg-danger">Phishing</span>
@@ -119,7 +119,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td><i class="fas fa-bolt me-2"></i>XGBoost</td>
+                                            <td><i class="fas fa-file-code me-2"></i>Content Signals</td>
                                             <td>
                                                 {% if results.xgboost.is_phishing %}
                                                 <span class="badge bg-danger">Phishing</span>
@@ -176,7 +176,7 @@
                     <h5 class="mb-0">Key Detection Factors</h5>
                 </div>
                 <div class="card-body">
-                    <p class="card-text mb-3">These factors contributed most to our analysis:</p>
+                    <p class="card-text mb-3">The largest observed values in this analysis:</p>
                     <ul class="list-group list-group-flush">
                         {% for feature, value in top_features %}
                         <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -197,13 +197,17 @@
                     <h5 class="mb-0">Feature Importance</h5>
                 </div>
                 <div class="card-body text-center">
-                    {% if feature_importance_plot %}
-                    <img src="{{ feature_importance_plot }}" class="img-fluid" alt="Feature Importance">
-                    {% else %}
-                    <div class="alert alert-info">
-                        Feature importance visualization not available.
+                    {% for feature, value in top_features %}
+                    <div class="text-start mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>{{ feature|replace('_', ' ')|title }}</span>
+                            <span>{{ value|round(3) }}</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar" role="progressbar" style="width: {{ ((value|abs / max_feature_value) * 100)|round }}%"></div>
+                        </div>
                     </div>
-                    {% endif %}
+                    {% endfor %}
                 </div>
             </div>
         </div>

@@ -18,7 +18,7 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body p-5">
                     <h1 class="display-5 mb-4">About PhishGuard</h1>
-                    <p class="lead">PhishGuard is an advanced phishing website detection tool that uses machine learning and natural language processing to identify potential phishing threats.</p>
+                    <p class="lead">PhishGuard is a phishing-risk inspection tool that explains warning signs found in a website's URL, domain, forms, scripts, and visible content.</p>
                     
                     <hr class="my-5">
                     
@@ -59,10 +59,9 @@
                                     <h5 class="card-title"><i class="fas fa-link text-primary me-2"></i>URL Analysis</h5>
                                     <p class="card-text">We extract features from URLs such as:</p>
                                     <ul>
-                                        <li>Domain age and registration details</li>
                                         <li>URL length and structure</li>
                                         <li>Presence of suspicious characters</li>
-                                        <li>Use of URL shortening services</li>
+                                        <li>Use of common URL shortening services</li>
                                         <li>Presence of IP addresses instead of domains</li>
                                     </ul>
                                 </div>
@@ -87,13 +86,13 @@
                             <div class="card mb-4 border-0 bg-light">
                                 <div class="card-body">
                                     <h5 class="card-title"><i class="fas fa-file-alt text-primary me-2"></i>Content Analysis</h5>
-                                    <p class="card-text">Using NLP, we analyze content for:</p>
+                                    <p class="card-text">We analyze visible content for:</p>
                                     <ul>
                                         <li>Suspicious keywords and phrases</li>
                                         <li>Brand impersonation attempts</li>
                                         <li>Urgent or threatening language</li>
-                                        <li>Poor grammar and spelling (common in phishing)</li>
-                                        <li>Inconsistencies in messaging</li>
+                                        <li>Credential and account-related terms</li>
+                                        <li>Login and password requests</li>
                                     </ul>
                                 </div>
                             </div>
@@ -101,14 +100,14 @@
                         <div class="col-md-6">
                             <div class="card mb-4 border-0 bg-light">
                                 <div class="card-body">
-                                    <h5 class="card-title"><i class="fas fa-brain text-primary me-2"></i>Machine Learning Models</h5>
-                                    <p class="card-text">Our system employs multiple ML models:</p>
+                                    <h5 class="card-title"><i class="fas fa-brain text-primary me-2"></i>Explainable Risk Scoring</h5>
+                                    <p class="card-text">The system compares three independent signal groups:</p>
                                     <ul>
-                                        <li>Decision Tree for interpretable results</li>
-                                        <li>Random Forest for robust ensemble predictions</li>
-                                        <li>XGBoost for high-performance gradient boosting</li>
-                                        <li>Ensemble voting for increased accuracy</li>
-                                        <li>Continuous model retraining with new data</li>
+                                        <li>URL structure and suspicious keywords</li>
+                                        <li>Domain and hostname warning signs</li>
+                                        <li>Page content, forms, and script behavior</li>
+                                        <li>Majority voting for the overall assessment</li>
+                                        <li>Deterministic results across deployments</li>
                                     </ul>
                                 </div>
                             </div>

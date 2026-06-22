@@ -1,155 +1,62 @@
-"""
-Utility functions for phishing website detection.
-"""
+"""URL normalization and outbound-request safety helpers."""
 
-import os
-import re
-import urllib.parse
-import requests
-import logging
-import pandas as pd
-import numpy as np
-from sklearn.preprocessing import StandardScaler
-from urllib.request import urlopen
-from urllib.error import URLError, HTTPError
+import ipaddress
+import socket
+from urllib.parse import urlsplit, urlunsplit
 
-# Initialize logging
-logger = logging.getLogger(__name__)
+
+ALLOWED_PORTS = {None, 80, 443}
+
+
+def normalize_url(value):
+    value = (value or "").strip()
+    if value and "://" not in value:
+        value = "https://" + value
+    return value
+
+
+def _public_ip(address):
+    try:
+        return ipaddress.ip_address(address).is_global
+    except ValueError:
+        return False
+
 
 def is_valid_url(url):
-    """
-    Check if a URL is valid.
-    
-    Args:
-        url (str): URL to check
-        
-    Returns:
-        bool: True if URL is valid, False otherwise
-    """
     try:
-        result = urllib.parse.urlparse(url)
-        # Check if scheme and netloc are present
-        return all([result.scheme, result.netloc])
-    except Exception:
+        parsed = urlsplit(url)
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            return False
+        if parsed.username or parsed.password or parsed.port not in ALLOWED_PORTS:
+            return False
+        hostname = parsed.hostname.rstrip(".").lower()
+        if hostname in {"localhost", "localhost.localdomain"} or hostname.endswith(".local"):
+            return False
+        try:
+            ipaddress.ip_address(hostname)
+        except ValueError:
+            return "." in hostname
+        return _public_ip(hostname)
+    except (TypeError, ValueError):
         return False
 
 
-def load_dataset():
-    """
-    Load and preprocess the phishing dataset.
-    
-    Returns:
-        tuple: (X, y) where X is the feature matrix and y is the target vector
-    """
-    try:
-        # First check if dataset is available locally
-        if os.path.exists('phishing_dataset.csv'):
-            logger.info("Loading dataset from local file...")
-            df = pd.read_csv('phishing_dataset.csv')
-        else:
-            # If not available locally, download from a public source
-            logger.info("Downloading phishing dataset...")
-            # URL for the UCI Phishing Website Dataset
-            url = "https://raw.githubusercontent.com/shreyagopal/PhishingWebsiteDetection-MachineLearning/master/Dataset/phishing_dataset.csv"
-            df = pd.read_csv(url)
-            
-            # Save locally for future use
-            df.to_csv('phishing_dataset.csv', index=False)
-        
-        logger.info(f"Dataset loaded with shape: {df.shape}")
-        
-        # Separate features and target
-        if 'class' in df.columns:
-            y = df['class'].values
-            X = df.drop('class', axis=1)
-        elif 'Result' in df.columns:
-            y = df['Result'].values
-            X = df.drop('Result', axis=1)
-        else:
-            # If target column is not found, assume the last column is the target
-            y = df.iloc[:, -1].values
-            X = df.iloc[:, :-1]
-        
-        logger.info(f"Features shape: {X.shape}, Target shape: {y.shape}")
-        
-        # Handle missing values
-        X = X.fillna(X.mean())
-        
-        # Scale features
-        scaler = StandardScaler()
-        X = scaler.fit_transform(X)
-        
-        return X, y
-        
-    except Exception as e:
-        logger.error(f"Error loading dataset: {str(e)}")
-        
-        # If cannot load dataset, create a synthetic dataset for demonstration
-        logger.warning("Creating a small synthetic dataset for demonstration...")
-        
-        # Generate a small synthetic dataset 
-        # This is a fallback to prevent the app from crashing
-        num_samples = 1000
-        num_features = 29  # Match the number of features in feature_extraction.py
-        
-        # Generate random features
-        X = np.random.randn(num_samples, num_features)
-        
-        # Generate random labels with bias towards phishing
-        y = np.random.choice([0, 1], size=num_samples, p=[0.6, 0.4])
-        
-        # Create feature names to match feature_extraction.py
-        feature_names = [
-            'url_length', 'hostname_length', 'dots_count', 'subdomain_count', 
-            'path_length', 'query_params_count', 'numeric_chars_in_domain', 
-            'special_chars', 'has_ip', 'domain_age', 'suspicious_tld', 
-            'suspicious_keywords_count', 'has_https', 'domain_length',
-            'has_login_form', 'has_password_field', 'has_suspicious_html',
-            'external_resources_count', 'form_count', 'iframe_count', 
-            'favicon_same_domain', 'has_meta_redirect', 'has_statusbar_customization',
-            'has_popup_window', 'suspicious_content_words', 'content_length', 
-            'unique_word_ratio', 'has_login_words', 'has_password_words'
-        ]
-        
-        # Convert to DataFrame to include feature names
-        X = pd.DataFrame(X, columns=feature_names)
-        
-        return X, y
-
-
-def check_url_accessibility(url):
-    """
-    Check if a URL is accessible.
-    
-    Args:
-        url (str): URL to check
-        
-    Returns:
-        bool: True if URL is accessible, False otherwise
-    """
-    try:
-        response = requests.head(url, timeout=5)
-        return response.status_code < 400
-    except Exception:
+def is_safe_public_url(url):
+    """Validate syntax and ensure every resolved address is public."""
+    if not is_valid_url(url):
         return False
+    hostname = urlsplit(url).hostname
+    try:
+        addresses = {item[4][0] for item in socket.getaddrinfo(hostname, None)}
+    except socket.gaierror:
+        return False
+    return bool(addresses) and all(_public_ip(address) for address in addresses)
 
 
 def sanitize_url(url):
-    """
-    Sanitize a URL to prevent security issues.
-    
-    Args:
-        url (str): URL to sanitize
-        
-    Returns:
-        str: Sanitized URL
-    """
-    # Make sure URL has a scheme
-    if not url.startswith(('http://', 'https://')):
-        url = 'http://' + url
-    
-    # Parse and rebuild URL to remove dangerous components
-    parsed = urllib.parse.urlparse(url)
-    safe_url = urllib.parse.urlunparse(parsed)
-    
-    return safe_url
+    parsed = urlsplit(normalize_url(url))
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, ""))
+
+
+def check_url_accessibility(url):
+    return is_safe_public_url(url)

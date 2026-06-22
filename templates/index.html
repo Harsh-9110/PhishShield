@@ -6,7 +6,7 @@
         <h1 class="display-4">
             <i class="fas fa-shield-alt text-primary me-3"></i>PhishGuard
         </h1>
-        <p class="lead mb-4">Detect phishing websites with advanced machine learning.</p>
+        <p class="lead mb-4">Inspect a website's URL, domain, page structure, and content for phishing warning signs.</p>
         
         <div class="card shadow-lg border-0 rounded-lg">
             <div class="card-body p-5">
@@ -21,12 +21,7 @@
                     </div>
                 </form>
                 
-                {% if not models_trained %}
-                <div class="alert alert-warning mt-3">
-                    <i class="fas fa-exclamation-triangle me-2"></i>
-                    <strong>Note:</strong> Machine learning models are not currently trained. Results may be limited.
-                </div>
-                {% endif %}
+                <p class="small text-secondary mb-0 mt-3">Never submit passwords or private/internal URLs. A low-risk result is not a security guarantee.</p>
             </div>
         </div>
     </div>
@@ -39,8 +34,8 @@
                 <div class="feature-icon mb-3">
                     <i class="fas fa-robot fa-3x text-primary"></i>
                 </div>
-                <h5 class="card-title">Multiple ML Models</h5>
-                <p class="card-text">Uses Decision Tree, Random Forest, and XGBoost models to ensure accurate results.</p>
+                <h5 class="card-title">Independent Signal Groups</h5>
+                <p class="card-text">Compares URL structure, domain signals, and page content for a balanced assessment.</p>
             </div>
         </div>
     </div>
@@ -51,7 +46,7 @@
                     <i class="fas fa-file-alt fa-3x text-primary"></i>
                 </div>
                 <h5 class="card-title">Content Analysis</h5>
-                <p class="card-text">Analyzes website content using Natural Language Processing to detect suspicious text.</p>
+                <p class="card-text">Checks visible page content and forms for suspicious words and credential requests.</p>
             </div>
         </div>
     </div>
@@ -92,8 +87,8 @@
                             <p>We use NLP to analyze the text content of the website, looking for patterns common in phishing sites, such as urgent requests for personal information.</p>
                         </div>
                         <div class="mb-4">
-                            <h5><i class="fas fa-vote-yea text-primary me-2"></i>Ensemble Decision</h5>
-                            <p>Multiple machine learning models vote on whether a site is phishing or legitimate, providing a consensus-based decision with high accuracy.</p>
+                            <h5><i class="fas fa-vote-yea text-primary me-2"></i>Combined Decision</h5>
+                            <p>Three independent risk scores vote on whether the site needs extra caution and show the evidence behind that decision.</p>
                         </div>
                     </div>
                 </div>

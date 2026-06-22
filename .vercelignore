@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+.testdeps
+__pycache__
+*.py[cod]
+*.db
+instance
+generated-icon.png
+phishing_app.py
+uv.lock
+tests
